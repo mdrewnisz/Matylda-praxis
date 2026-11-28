@@ -30,6 +30,17 @@ Opcja 2 jest błędna, jeśli kontraktu `BenchmarkDraft` nie da się wypełnić 
 (`NIEOBALONA_W_ZAKRESIE` ≠ prawda). Sprawdzenie: test konformności na 5 seedach z prototypu, w którym werdykt z zakresem przechodzi przez
 `HostileReviewer` bez dopowiedzeń.
 
+## Wynik testu falsyfikującego (28.11.2026, matylda-lab `rdzen/matylda_rdzen/praxis_benchmark.py`, commit de9510f)
+
+- **WYNIK (połowa wejściowa):** kontrakt `BenchmarkDraft` da się wypełnić werdyktem rdzenia bez utraty zakresu. Na 5 seedach z prototypu
+  (wszystkie 4 kategorie pamięci czuwania) werdykt przechodzi przez `PraxisService.benchmark` → `BenchmarkResult` → `ReviewRequest`
+  i odtwarza się z maszynowej linii wyniku; zakres (|W_H|, „nie jest dowód poza zakresem”, hash uniwersum i W_H) dociera do recenzenta.
+  Niezależna kontrola na 300 losowych parach: werdykt zgodny z prawdą świata. Na wszystkich 43 seedach prototypu (łączna, rząd 3, ziarno
+  deweloperskie 0) benchmark zgadza się z pamięcią czuwania; 3/3 seedy NIEROZSTRZYGNIĘTE okazały się OBALONE (obserwacja, nie wynik).
+- **NIESPRAWDZONE:** czy prawdziwy `HostileReviewer` (model) przenosi zakres „bez dopowiedzeń”. Test używa atrapy recenzenta; wymaga
+  wywołań modelu (koszt, wybór modelu), tak jak ADR 0006.
+- Niezależna recenzja adaptera: OK z poprawkami (fałszywy opis zakresu dla 3T, przesadna linia bazowa); poprawki wprowadzone przed commitem.
+
 ## Rekomendacja
 
 **Opcja 2**, jako cienki adapter po stronie rdzenia (poza pakietem `matylda_praxis`, zgodnie z ADR 0001: integracje są adapterami).
