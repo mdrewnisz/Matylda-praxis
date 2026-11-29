@@ -1,6 +1,6 @@
 # ADR 0007: Przepływ zapisów Lab → Praxis i miejsce eksploratora
 
-Status: **proponowany** (27.11.2026), czeka na decyzję Michała. Masterplan: D-06 („przepływ zapisów Lab→Praxis”), kierunek „Praxis rdzeniem, Lab klientem”.
+Status: **przyjęty** (29.11.2026, decyzja Michała; zaproponowany 27.11.2026). Masterplan: D-06 („przepływ zapisów Lab→Praxis”), kierunek „Praxis rdzeniem, Lab klientem”.
 
 ## Problem
 
@@ -25,4 +25,4 @@ recenzji”, niezmiennik 1), a decyzje podejmuje wyłącznie człowiek (niezmien
 
 ## Decyzja
 
-OCZEKUJE.
+PRZYJĘTA opcja 1 (29.11.2026, Michał): jedna droga zapisu przez protokół Praxis; Lab i rdzeń są klientami, pokoje Lab czytają negatywną pamięć Praxis, rdzeń zapisuje tylko seedy, decyzje podejmuje człowiek.

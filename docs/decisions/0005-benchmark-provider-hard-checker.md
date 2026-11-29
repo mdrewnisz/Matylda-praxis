@@ -1,6 +1,6 @@
 # ADR 0005: Pierwszy konkretny `BenchmarkProvider` = twardy weryfikator
 
-Status: **proponowany** (27.11.2026), czeka na decyzję Michała. Masterplan: D-06 („adapter Validation Lab”).
+Status: **przyjęty** (29.11.2026, decyzja Michała; zaproponowany 27.11.2026). Masterplan: D-06 („adapter Validation Lab”).
 
 ## Problem
 
@@ -48,4 +48,4 @@ Opcja 2 jest błędna, jeśli kontraktu `BenchmarkDraft` nie da się wypełnić 
 
 ## Decyzja
 
-OCZEKUJE.
+PRZYJĘTA opcja 2 (29.11.2026, Michał): pierwszym konkretnym `BenchmarkProvider` jest weryfikator rdzenia jako cienki adapter po stronie rdzenia (matylda-lab `rdzen/matylda_rdzen/praxis_benchmark.py`). Test z prawdziwym recenzentem-modelem odłożony (koszt modelu); `validation_lab` zostaje w Lab.
