@@ -1,6 +1,6 @@
 # ADR 0003: Ocena decyzji po czasie (`counterfactual_room` z Lab)
 
-Status: **proponowany** (27.11.2026), czeka na decyzję Michała. Masterplan: D-06, D-11.
+Status: **przyjęty** (29.11.2026, decyzja Michała; zaproponowany 27.11.2026). Masterplan: D-06, D-11.
 
 ## Problem
 
@@ -35,4 +35,4 @@ Rdzeń daje naturalne miejsce na ocenę po czasie z twardym weryfikatorem: werdy
 
 ## Decyzja
 
-OCZEKUJE.
+PRZYJĘTA opcja 2 (29.11.2026, Michał): `counterfactual_room` zostaje w Lab; Praxis udostępnia tylko odczyt `DecisionMemo`. Punkt powrotu (opcja 3): decyzje rdzenia o rzeczywistych seedach z twardym weryfikatorem.

@@ -1,6 +1,6 @@
 # ADR 0006: Sześć ról recenzenta DARKROOM z Lab a jeden kontrakt Praxis
 
-Status: **proponowany** (27.11.2026), czeka na decyzję Michała. Masterplan: D-06 („zachowanie sześciu ról Darkroom”).
+Status: **przyjęty** (29.11.2026, decyzja Michała; zaproponowany 27.11.2026). Masterplan: D-06 („zachowanie sześciu ról Darkroom”).
 
 ## Problem
 
@@ -27,4 +27,4 @@ Test wymaga wywołań modelu, więc potrzebna jest zgoda na koszt i wybór model
 
 ## Decyzja
 
-OCZEKUJE.
+PRZYJĘTA opcja 3 (29.11.2026, Michał): bez zmian w kontrakcie Praxis. Test z podrzuconymi wadami ODŁOŻONY (wymaga kosztu wywołań modelu); wrócić, gdy pojawi się sygnał ubytku jakości krytyki albo zgoda na koszt.

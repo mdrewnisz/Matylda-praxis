@@ -1,6 +1,6 @@
 # ADR 0004: Otwarte sprzeczności (`darkroom/tension` z Lab)
 
-Status: **proponowany** (27.11.2026), czeka na decyzję Michała. Masterplan: D-06, D-11.
+Status: **przyjęty** (29.11.2026, decyzja Michała; zaproponowany 27.11.2026). Masterplan: D-06, D-11.
 
 ## Problem
 
@@ -33,4 +33,4 @@ odrzucić, albo milczy. Jeśli `CONTRADICTED` + deflacja wystarcza w każdym zao
 
 ## Decyzja
 
-OCZEKUJE.
+PRZYJĘTA opcja 2 (29.11.2026, Michał): `tension` zostaje w Lab jako mechanizm kontekstu; sprzeczność w Praxis = `HostileReview` REVISE + deflacja albo `CONTRADICTED`. Opcja 3 pozostaje kandydatem do czasu obserwowanej porażki.
