@@ -39,4 +39,4 @@ Decyzja (opcja „tak, ale z filtrem przed seedem”):
 3. **Filtr przed seedem po stronie rdzenia.** Rdzeń nie zapisuje seedów, które już obalił w czuwaniu, które są w negatywnej pamięci Praxis albo
    duplikują tezę czekającą w magazynie. Odfiltrowane zapisuje z powodem we własnym artefakcie (`przebudzenie.json`), a nie w Praxis.
 Test falsyfikujący dopisku: dopisek jest błędny, jeśli automat zapisze stan wiedzy bez człowieka (DecisionMemo bez `HumanApproval`) albo jeśli
-filtr pominie tezę, której człowiek nie widział, a której nie obalono ani nie odrzucono. Sprawdzenie: testy `tests/test_cykl_praxis.py` w matylda-lab.
+filtr pominie tezę, której człowiek nie widział ani w tym rekordzie, ani w rekordzie, który ona duplikuje, a której nie obalono ani nie odrzucono. Sprawdzenie: testy `tests/test_cykl_praxis.py` w matylda-lab.
