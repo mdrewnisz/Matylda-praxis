@@ -31,11 +31,10 @@ WNIOSKOWANIE: dwie ostatnie też są prawdziwe. „Lewo-skracalna” znaczy tu, 
 
 ## Rekomendacja
 
-**Opcja 1.** Zmiana protokołu to jeden warunek w `lifecycle.resume`:
+**Opcja 1.** Zmiana protokołu ma dwie części:
 
-```python
-if record.disposition not in {DecisionType.WAIT, DecisionType.REJECT, DecisionType.TEST}:
-```
+1. `lifecycle.resume` przyjmuje także TEST.
+2. Po TEST sam opis podstawy nie wystarcza. Dziś `resume` sprawdza tylko, czy napis jest niepusty, więc przez CLI albo HTTP dałoby się wrócić bez dowodu. Dlatego przejście po TEST wymaga certyfikatu (dowodu albo kontrprzykładu) i zgody kontrolera, sprawdzanej przed utworzeniem przebiegu. Bez podłączonego kontrolera Praxis odmawia. Dla WAIT i REJECT nic się nie zmienia.
 
 Zasady nowego przebiegu:
 
@@ -52,7 +51,7 @@ Zasady nowego przebiegu:
 
 ## Sprawdzone na kopii
 
-Z tą jedną zmianą powiązane przebiegi powstały dla wszystkich 37 rozstrzygniętych tez i przeszły preflight. Drugi przebieg tej samej tezy został zatrzymany jako duplikat w 37 z 37 przypadków. Magazyn pozostał spójny. Nie sprawdzono dalszych etapów: benchmarku z certyfikatem, recenzji i decyzji, bo ich obsługa nie istnieje.
+Z samym warunkiem z punktu 1, bez kontroli certyfikatu z punktu 2, powiązane przebiegi powstały dla wszystkich 37 rozstrzygniętych tez i przeszły preflight. Drugi przebieg tej samej tezy został zatrzymany jako duplikat w 37 z 37 przypadków. Magazyn pozostał spójny. Nie sprawdzono dalszych etapów: benchmarku z certyfikatem, recenzji i decyzji, bo ich obsługa nie istnieje.
 
 ## Test falsyfikujący
 
@@ -64,7 +63,7 @@ Opcja 1 jest błędna, jeśli po wdrożeniu:
 
 ## Co trzeba zrobić po zgodzie
 
-1. Praxis: warunek w `resume` i test kontraktu.
+1. Praxis: warunek w `resume`, kontrola certyfikatu po TEST i testy kontraktu, także odmowy przez CLI i HTTP.
 2. Rdzeń: polecenie, które bierze tezy po TEST, uruchamia dowodnik i oba kontrolery, a wynik wpisuje do benchmarku nowego przebiegu.
 3. Lista w wątku i panel: grupa „udowodnione” obok grupy TEST.
 4. Kot: reguły dla przebiegów z `parent_id` i dla PUBLISH, przed pierwszym użyciem w nocy.
