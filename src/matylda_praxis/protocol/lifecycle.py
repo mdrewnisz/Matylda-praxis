@@ -2,6 +2,7 @@
 
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 from datetime import date
 from typing import Any, Iterable
@@ -10,6 +11,7 @@ from ..domain.models import (
     ApprovalEvidence,
     ArtifactVersion,
     BenchmarkResult,
+    CertificateEvidence,
     DecisionMemo,
     DeflationRecord,
     HostileReview,
@@ -23,6 +25,7 @@ from ..domain.models import (
     utc_now,
 )
 from ..domain.types import (
+    CertificateOutcome,
     DecisionType,
     EPISTEMIC_NEGATIVE_REASONS,
     HypothesisState,
@@ -348,17 +351,58 @@ def decide(
     return updated, memo
 
 
-def resume(record: HypothesisRecord, new_basis: str, title: str | None = None) -> HypothesisRecord:
-    if record.disposition not in {DecisionType.WAIT, DecisionType.REJECT}:
-        raise ProtocolViolation("Only WAIT or REJECT can start a linked new run")
+def _validate_certificate(record: HypothesisRecord, certificate: CertificateEvidence | None) -> None:
+    if (
+        not isinstance(certificate, CertificateEvidence)
+        or not isinstance(certificate.outcome, CertificateOutcome)
+        or not certificate.verifier_id.strip()
+        or not certificate.scope.strip()
+        or not re.fullmatch(r"[0-9a-f]{64}", certificate.certificate_sha256)
+    ):
+        raise ProtocolViolation("TEST re-entry requires a verified proof or counterexample")
+    if certificate.claim != record.artifact.claim:
+        raise ProtocolViolation("The verified certificate is about a different claim")
+
+
+def resume(
+    record: HypothesisRecord,
+    new_basis: str,
+    title: str | None = None,
+    *,
+    certificate: CertificateEvidence | None = None,
+) -> HypothesisRecord:
+    """Start a linked run; the parent and its decision are never rewritten.
+
+    After WAIT or REJECT a stated basis is enough. After TEST the test must have
+    been settled, so a checked certificate is required (ADR 0008).
+    """
+    if record.disposition not in {DecisionType.WAIT, DecisionType.REJECT, DecisionType.TEST}:
+        raise ProtocolViolation("Only WAIT, REJECT or TEST can start a linked new run")
     new_basis = new_basis.strip()
     if not new_basis:
         raise ProtocolViolation("A linked new run requires a new evidential basis")
-    artifact = record.artifact.with_changes(evidence_for=record.artifact.evidence_for + (new_basis,))
+    payload: dict[str, Any] = {"parent_id": record.id}
+    if record.disposition is DecisionType.TEST:
+        _validate_certificate(record, certificate)
+        field = "evidence_for" if certificate.outcome is CertificateOutcome.PROVED else "evidence_against"
+        changes = {
+            field: getattr(record.artifact, field) + (new_basis,),
+            "scope": certificate.scope,
+        }
+        payload["certificate"] = {
+            "verifier_id": certificate.verifier_id,
+            "outcome": certificate.outcome.value,
+            "sha256": certificate.certificate_sha256,
+        }
+    elif certificate is not None:
+        raise ProtocolViolation("A certificate is accepted only after TEST")
+    else:
+        changes = {"evidence_for": record.artifact.evidence_for + (new_basis,)}
+    artifact = record.artifact.with_changes(**changes)
     now = utc_now()
     record_id = new_id("hyp")
     version = ArtifactVersion(1, artifact, "linked_reentry", now)
-    event = ProtocolEvent(new_id("evt"), "linked_run_created", record_id, {"parent_id": record.id}, now)
+    event = ProtocolEvent(new_id("evt"), "linked_run_created", record_id, payload, now)
     return HypothesisRecord(
         id=record_id,
         title=(title or f"{record.title} (new run)").strip(),

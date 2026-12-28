@@ -37,6 +37,11 @@ class RejectionReason(str, Enum):
     SUPERSEDED = "SUPERSEDED"
 
 
+class CertificateOutcome(str, Enum):
+    PROVED = "PROVED"
+    REFUTED = "REFUTED"
+
+
 class MemoryClass(str, Enum):
     EPISTEMIC_NEGATIVE = "epistemic_negative"
     OPERATIONAL_RETIREMENT = "operational_retirement"

@@ -7,7 +7,14 @@ from typing import Any, Mapping
 from .adapters.review_json import parse_review
 from .domain.models import ApprovalEvidence, HypothesisArtifact, HypothesisRecord
 from .domain.types import DecisionType, HypothesisState, MemoryClass, RejectionReason
-from .ports.interfaces import ArtifactRepository, HostileReviewer, ReviewRequest
+from .ports.interfaces import (
+    ArtifactRepository,
+    CertificateRequest,
+    CertificateVerifier,
+    HostileReviewer,
+    ReviewRequest,
+)
+from .protocol.errors import ProtocolViolation
 from .protocol.lifecycle import (
     add_benchmark,
     advance,
@@ -33,8 +40,13 @@ def _required_text(raw: Mapping[str, Any], key: str) -> str:
 
 
 class ReferenceApplication:
-    def __init__(self, repository: ArtifactRepository) -> None:
+    def __init__(
+        self,
+        repository: ArtifactRepository,
+        certificate_verifier: CertificateVerifier | None = None,
+    ) -> None:
         self.repository = repository
+        self._certificate_verifier = certificate_verifier
 
     def create(self, title: str) -> HypothesisRecord:
         record = HypothesisRecord.seed(title)
@@ -177,10 +189,21 @@ class ReferenceApplication:
     def resume(self, artifact_id: str, payload: Mapping[str, Any]) -> HypothesisRecord:
         data = _object(payload, "resume")
         parent = self.get(artifact_id)
-        child = resume(
-            parent,
-            _required_text(data, "new_basis"),
-            str(data.get("title") or "").strip() or None,
-        )
+        basis = _required_text(data, "new_basis")
+        title = str(data.get("title") or "").strip() or None
+        evidence = None
+        if parent.disposition is DecisionType.TEST:
+            # The caller may send a certificate, but only the verifier says what it proves.
+            certificate = _required_text(data, "certificate")
+            if self._certificate_verifier is None:
+                raise ProtocolViolation("TEST re-entry requires a configured certificate verifier")
+            if any(peer.parent_id == parent.id for peer in self.repository.list()):
+                raise ProtocolViolation("This TEST already has a linked run")
+            evidence = self._certificate_verifier.verify(CertificateRequest(
+                parent.artifact.claim, parent.artifact.scope, certificate,
+            ))
+            if evidence is None:
+                raise ProtocolViolation("The verifier did not accept the certificate")
+        child = resume(parent, basis, title, certificate=evidence)
         self.repository.save(child, expected_revision=None)
         return child
