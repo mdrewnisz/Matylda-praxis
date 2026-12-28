@@ -61,10 +61,13 @@ The review input contains the fixed hostile-review fields plus the exact
 `benchmark_id`. A decision input must contain `rationale`, `operator_id` and
 `confirmed_by_human: true`, plus fields required by its decision type.
 
-`resume` requires a recorded `DecisionMemo` and a new evidential basis. Every
-decision type can start a linked run, because the outcome of a `TEST`, and
-evidence that arrives after `PUBLISH`, are new evidence about the same claim.
-The linked run is a separate record; the parent is never rewritten.
+`resume` requires a recorded `WAIT`, `REJECT` or `TEST` decision and a new
+evidential basis (`new_basis`). After `TEST` it also requires a `certificate`: a
+proof or counterexample that a configured `CertificateVerifier` accepts for
+exactly this claim. The CLI, HTTP and MCP entry points ship without a verifier,
+so they refuse to resume after `TEST`; an integration passes one to
+`ReferenceApplication`. `PUBLISH` cannot be resumed. The linked run is a separate
+record; the parent is never rewritten. See `docs/decisions/0008-after-test.md`.
 
 Exit codes: `0` success, `2` invalid input or protocol violation, `3` a
 concurrent write changed the record before this command could commit. Errors

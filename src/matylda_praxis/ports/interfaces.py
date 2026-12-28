@@ -8,6 +8,7 @@ from typing import Protocol
 from ..domain.models import (
     ApprovalEvidence,
     BenchmarkResult,
+    CertificateEvidence,
     HostileReviewDraft,
     HypothesisArtifact,
     HypothesisRecord,
@@ -46,6 +47,13 @@ class DecisionRequest:
     rationale: str
 
 
+@dataclass(frozen=True, slots=True)
+class CertificateRequest:
+    claim: str
+    scope: str
+    certificate: str
+
+
 class ArtifactRepository(Protocol):
     def get(self, artifact_id: str) -> HypothesisRecord: ...
 
@@ -69,3 +77,9 @@ class HostileReviewer(Protocol):
 
 class HumanApproval(Protocol):
     def approve(self, request: DecisionRequest) -> ApprovalEvidence | None: ...
+
+
+class CertificateVerifier(Protocol):
+    """Checks a certificate for exactly this claim; None means it was not accepted."""
+
+    def verify(self, request: CertificateRequest) -> CertificateEvidence | None: ...

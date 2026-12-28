@@ -1,13 +1,13 @@
 # ADR 0008: Co dzieje się z tezą po decyzji TEST
 
-Status: **propozycja** (28.12.2026), czeka na decyzję Michała. Kod Praxis nie jest zmieniony.
+Status: **przyjęta** (28.12.2026, decyzja Michała w wątku projektu: opcja 1, „Dowód otwiera drugą decyzję”). Kod Praxis jest w tym samym pull requeście.
 
 ## Problem
 
 TEST znaczy „teza przeżyła sprawdzenie w zakresie, potrzebny dalszy test”. Protokół nie ma jednak miejsca na wynik tego testu:
 
 - rekord przyjmuje jedną decyzję (`decide` odmawia drugiej);
-- nowy powiązany przebieg można zacząć tylko po WAIT lub REJECT (`lifecycle.resume`).
+- nowy powiązany przebieg można było zacząć tylko po WAIT lub REJECT (`lifecycle.resume`).
 
 W magazynie próby jest 39 takich tez. Zostają w nim na zawsze jako „do sprawdzenia”, także gdy są już udowodnione.
 
@@ -29,12 +29,12 @@ WNIOSKOWANIE: dwie ostatnie też są prawdziwe. „Lewo-skracalna” znaczy tu, 
 2. **Wynik testu dopisany do tego samego rekordu.** Wymaga nowego typu danych, migracji i drugiej decyzji w rekordzie, czyli zmiany zasady „jeden przebieg, jedna decyzja”.
 3. **Bez zmian w Praxis.** Dowody trzymać w osobnym wykazie. Praxis nadal pokazywałaby fałszywą tezę jako „do sprawdzenia”.
 
-## Rekomendacja
+## Decyzja
 
 **Opcja 1.** Zmiana protokołu ma dwie części:
 
 1. `lifecycle.resume` przyjmuje także TEST.
-2. Po TEST sam opis podstawy nie wystarcza. Dziś `resume` sprawdza tylko, czy napis jest niepusty, więc przez CLI albo HTTP dałoby się wrócić bez dowodu. Dlatego przejście po TEST wymaga certyfikatu (dowodu albo kontrprzykładu) i zgody kontrolera, sprawdzanej przed utworzeniem przebiegu. Bez podłączonego kontrolera Praxis odmawia. Dla WAIT i REJECT nic się nie zmienia.
+2. Po TEST sam opis podstawy nie wystarcza. Przed zmianą `resume` sprawdzało tylko, czy napis jest niepusty, więc przez CLI albo HTTP dałoby się wrócić bez dowodu. Dlatego przejście po TEST wymaga certyfikatu (dowodu albo kontrprzykładu) i zgody kontrolera, sprawdzanej przed utworzeniem przebiegu. Bez podłączonego kontrolera Praxis odmawia. Dla WAIT i REJECT nic się nie zmienia.
 
 Zasady nowego przebiegu:
 

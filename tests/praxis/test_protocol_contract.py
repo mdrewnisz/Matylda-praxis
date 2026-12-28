@@ -304,7 +304,7 @@ def test_deflation_cannot_erase_a_required_field(reviewed_factory):
 
 def test_resume_requires_terminal_decision_and_new_basis(reviewed_factory):
     record, _, _ = reviewed_factory()
-    with pytest.raises(ProtocolViolation, match="Only WAIT or REJECT"):
+    with pytest.raises(ProtocolViolation, match="Only WAIT, REJECT or TEST"):
         resume(record, "New evidence.")
 
     waiting, _ = decide(

@@ -8,6 +8,7 @@ from typing import Any, Mapping
 from uuid import uuid4
 
 from .types import (
+    CertificateOutcome,
     DecisionType,
     HypothesisState,
     MemoryClass,
@@ -132,6 +133,17 @@ class ApprovalEvidence:
     operator_id: str
     channel: str
     confirmed_at: str = field(default_factory=utc_now)
+
+
+@dataclass(frozen=True, slots=True)
+class CertificateEvidence:
+    """What a verifier established by checking a proof or counterexample itself."""
+
+    verifier_id: str
+    outcome: CertificateOutcome
+    claim: str
+    scope: str
+    certificate_sha256: str
 
 
 @dataclass(frozen=True, slots=True)
