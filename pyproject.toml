@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "matylda-praxis"
-version = "0.3.0rc1"
+version = "0.3.0rc2"
 description = "Portable executable epistemic protocol"
 requires-python = ">=3.11"
 dependencies = []
